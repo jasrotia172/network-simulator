@@ -1,0 +1,107 @@
+Network Simulator/
+│
+├── folder.csv
+├── main.cpp
+├── Readme.md
+│
+├── include/
+│   ├── applications/
+│   │   ├── ApplicationService.h
+│   │   ├── EchoService.h
+│   │   └── FileTransferService.h
+│   ├── common/
+│   │   └── Types.h
+│   ├── core/
+│   │   ├── Address.h
+│   │   ├── Frame.h
+│   │   ├── IPv4Address.h
+│   │   ├── NetworkData.h
+│   │   └── SimulationLogger.h
+│   ├── devices/
+│   │   ├── Bridge.h
+│   │   ├── Device.h
+│   │   ├── EndDevice.h
+│   │   ├── Hub.h
+│   │   ├── Router.h
+│   │   └── Switch.h
+│   ├── protocols/
+│   │   ├── access/
+│   │   │   ├── CSMACD.h
+│   │   │   └── IAccessControl.h
+│   │   ├── error/
+│   │   │   ├── IErrorControl.h
+│   │   │   └── ParityErrorControl.h
+│   │   └── flow/
+│   │       ├── GoBackNFlowControl.h
+│   │       ├── IFlowControl.h
+│   │       └── StopAndWaitFlowControl.h
+│   ├── scenarios/
+│   │   ├── DedicatedLinkScenario.h
+│   │   ├── FullStackScenario.h
+│   │   ├── HubStarScenario.h
+│   │   ├── HybridScenario.h
+│   │   ├── NetworkLayerScenario.h
+│   │   └── SwitchScenario.h
+│   └── services/
+│       └── DomainAnalyzer.h
+│
+└── src/
+    ├── applications/
+    │   ├── EchoService.cpp
+    │   └── FileTransferService.cpp
+    ├── core/
+    │   ├── Address.cpp
+    │   ├── Frame.cpp
+    │   ├── IPv4Address.cpp
+    │   └── SimulationLogger.cpp
+    ├── devices/
+    │   ├── Bridge.cpp
+    │   ├── Device.cpp
+    │   ├── EndDevice.cpp
+    │   ├── Hub.cpp
+    │   ├── Router.cpp
+    │   └── Switch.cpp
+    ├── protocols/
+    │   ├── access/
+    │   │   └── CSMACD.cpp
+    │   ├── error/
+    │   │   └── ParityErrorControl.cpp
+    │   └── flow/
+    │       ├── GoBackNFlowControl.cpp
+    │       └── StopAndWaitFlowControl.cpp
+    ├── scenarios/
+    │   ├── DedicatedLinkScenario.cpp
+    │   ├── FullStackScenario.cpp
+    │   ├── HubStarScenario.cpp
+    │   ├── HybridScenario.cpp
+    │   ├── NetworkLayerScenario.cpp
+    │   └── SwitchScenario.cpp
+    └── services/
+        └── DomainAnalyzer.cpp
+
+
+
+
+
+cd "/Users/ansh/Desktop/Ansh Jasrotia/College/6th Sem/CN/Network Simulator"
+
+clang++ -std=c++17 \
+-Iinclude \
+main.cpp \
+src/applications/*.cpp \
+src/core/*.cpp \
+src/devices/*.cpp \
+src/protocols/access/*.cpp \
+src/protocols/error/*.cpp \
+src/protocols/flow/*.cpp \
+src/scenarios/*.cpp \
+src/services/*.cpp \
+-o network_simulator
+
+
+
+
+
+
+
+./network_simulator
